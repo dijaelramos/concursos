@@ -98,21 +98,19 @@ def pagina_inicial(concursos):
         if d is None:
             prazo = "data da prova a definir"
         elif d > 1:
-            prazo = f"prova em {dt.date.fromisoformat(c['prova']):%d/%m/%Y} · faltam <b>{d}</b> dias"
+            prazo = f"faltam <b>{d}</b> dias · {dt.date.fromisoformat(c['prova']):%d/%m/%Y}"
         elif d >= 0:
             prazo = f"prova em {dt.date.fromisoformat(c['prova']):%d/%m/%Y}"
         else:
             prazo = f"prova realizada em {dt.date.fromisoformat(c['prova']):%d/%m/%Y}"
         e = html.escape
         cartoes.append(f"""
-    <a class="cartao" href="{e(c['id'])}/" style="--cor:{e(cor)}">
-      {f'<img src="{e(icone)}" alt="" width="56" height="56">' if icone else '<span class="sem-icone"></span>'}
-      <span class="texto">
-        <span class="nome">{e(c['nome'])}</span>
-        <span class="meta">{e(c['banca'])} · {e(c['edital'])}</span>
-        <span class="prazo">{prazo}</span>
-      </span>
-      <span class="abrir">Abrir {e(c['app'])} ›</span>
+    <a class="cartao" href="{e(c['id'])}/" style="--cor:{e(cor)}" aria-label="Abrir {e(c['app'])}: {e(c['nome'])}">
+      {f'<img src="{e(icone)}" alt="" width="64" height="64">' if icone else '<span class="sem-icone"></span>'}
+      <span class="nome">{e(c['nome'])}</span>
+      <span class="meta">{e(c['banca'])}</span>
+      <span class="prazo">{prazo}</span>
+      <span class="abrir">Abrir ›</span>
     </a>""")
     gerado = dt.datetime.now(FUSO).strftime("%d/%m/%Y %H:%M")
     modelo = (RAIZ / "ferramentas" / "inicio.html").read_text(encoding="utf-8")
