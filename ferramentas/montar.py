@@ -66,6 +66,18 @@ def gerar_app(c, fonte, rapido):
     if antigo not in txt:
         raise SystemExit(f"{c['id']}: não achei a detecção do repositório em app.js; revise montar.py")
     js.write_text(txt.replace(antigo, f"padrao.repo = {json.dumps(c['repo'].split('/')[1])};"), encoding="utf-8")
+    # Botão no topo do app para voltar à lista de concursos (só nesta cópia; o app do projeto não muda).
+    pag = saida / "index.html"
+    h = pag.read_text(encoding="utf-8")
+    alvo = '<button id="menu" '
+    if alvo not in h:
+        raise SystemExit(f"{c['id']}: não achei o botão do menu em index.html; revise montar.py")
+    botao = ('<a id="ir-concursos" class="icone-btn tema" href="../" aria-label="Meus concursos: voltar para a lista de concursos" '
+             'title="Meus concursos" style="text-decoration:none;color:inherit">'
+             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+             '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>'
+             '<rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>\n  ')
+    pag.write_text(h.replace(alvo, botao + alvo, 1), encoding="utf-8")
 
 
 def dias_ate(data):
@@ -103,45 +115,8 @@ def pagina_inicial(concursos):
       <span class="abrir">Abrir {e(c['app'])} ›</span>
     </a>""")
     gerado = dt.datetime.now(FUSO).strftime("%d/%m/%Y %H:%M")
-    return f"""<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concursos — estudo</title>
-<meta name="theme-color" content="#14365c">
-<style>
-  :root {{ color-scheme: light dark; --fundo: #f4f6f9; --cartao: #fff; --texto: #1b2430; --fraco: #5b6675; --borda: #dde3ea; }}
-  @media (prefers-color-scheme: dark) {{ :root {{ --fundo: #0f141a; --cartao: #18202a; --texto: #e7edf3; --fraco: #9aa7b5; --borda: #2a3542; }} }}
-  * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fundo); color: var(--texto); }}
-  main {{ max-width: 640px; margin: 0 auto; padding: 28px 16px 40px; }}
-  h1 {{ font-size: 1.5rem; margin: 0 0 4px; }}
-  p.sub {{ margin: 0 0 22px; color: var(--fraco); }}
-  .cartao {{ display: grid; grid-template-columns: 56px 1fr; gap: 6px 14px; align-items: center; padding: 16px;
-            margin-bottom: 14px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--borda);
-            border-left: 6px solid var(--cor); color: inherit; text-decoration: none; }}
-  .cartao:hover, .cartao:focus-visible {{ border-color: var(--cor); outline: none; }}
-  .cartao img, .sem-icone {{ width: 56px; height: 56px; border-radius: 12px; background: var(--cor); }}
-  .texto {{ display: flex; flex-direction: column; min-width: 0; }}
-  .nome {{ font-weight: 700; font-size: 1.1rem; }}
-  .meta, .prazo {{ color: var(--fraco); font-size: .9rem; }}
-  .prazo b {{ color: var(--texto); }}
-  .abrir {{ grid-column: 1 / -1; justify-self: end; font-weight: 600; color: var(--cor); }}
-  @media (prefers-color-scheme: dark) {{ .abrir {{ color: var(--texto); }} }}
-  footer {{ margin-top: 26px; color: var(--fraco); font-size: .85rem; }}
-</style>
-</head>
-<body>
-<main>
-  <h1>Meus concursos</h1>
-  <p class="sub">Escolha o concurso para abrir o app de estudo. O progresso de cada app fica salvo neste celular.</p>
-  {''.join(cartoes)}
-  <footer>Atualizado em {gerado}. Cada app vem do repositório do próprio projeto.</footer>
-</main>
-</body>
-</html>
-"""
+    modelo = (RAIZ / "ferramentas" / "inicio.html").read_text(encoding="utf-8")
+    return modelo.replace("{{CARTOES}}", "".join(cartoes)).replace("{{GERADO}}", gerado)
 
 
 def main():

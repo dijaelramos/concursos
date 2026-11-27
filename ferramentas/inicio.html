@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus concursos</title>
+<meta name="theme-color" content="#14365c">
+<script>
+  /* aplica as preferências antes de desenhar a página, para não piscar */
+  (function () {
+    var g = function (k) { try { return localStorage.getItem('concursos:' + k); } catch (e) { return null; } };
+    var r = document.documentElement;
+    var tema = g('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = tema;
+    r.dataset.largura = g('largura') || 'normal';
+    r.style.setProperty('--escala', g('escala') || '1');
+  })();
+</script>
+<style>
+  :root { --fundo: #f4f6f9; --cartao: #fff; --texto: #1b2430; --fraco: #5b6675; --borda: #dde3ea;
+          --marca: #1e4a7a; --marca-texto: #fff; --largura: 760px; --escala: 1; color-scheme: light; }
+  :root[data-theme="dark"] { --fundo: #0f141a; --cartao: #18202a; --texto: #e7edf3; --fraco: #9aa7b5; --borda: #2a3542;
+          --marca: #1e4a7a; color-scheme: dark; }
+  :root[data-largura="estreita"] { --largura: 560px; }
+  :root[data-largura="larga"] { --largura: 1000px; }
+  :root[data-largura="toda"] { --largura: 100%; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: calc(16px * var(--escala))/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--fundo); color: var(--texto); }
+  .topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px;
+          padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--marca); color: var(--marca-texto); }
+  .topo h1 { font-size: 18px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .icone-btn { background: none; border: 0; color: inherit; font-size: 22px; line-height: 1; padding: 6px 8px;
+               border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .icone-btn:hover, .icone-btn:focus-visible, .icone-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .15); outline: none; }
+  .painel { position: sticky; top: calc(56px + env(safe-area-inset-top)); z-index: 4; background: var(--cartao);
+            border-bottom: 1px solid var(--borda); padding: 12px 16px; }
+  .painel[hidden] { display: none; }
+  .painel .linha { max-width: var(--largura); margin: 0 auto 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .painel .linha:last-child { margin-bottom: 0; }
+  .painel .rotulo { width: 130px; color: var(--fraco); font-size: 14px; }
+  .painel button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+                   border: 1px solid var(--borda); background: var(--fundo); color: var(--texto); }
+  .painel button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: #fff; }
+  main { max-width: var(--largura); margin: 0 auto; padding: 24px 16px 40px; }
+  p.sub { margin: 0 0 22px; color: var(--fraco); }
+  .cartao { display: grid; grid-template-columns: 56px 1fr; gap: 6px 14px; align-items: center; padding: 16px;
+            margin-bottom: 14px; border-radius: 14px; background: var(--cartao); border: 1px solid var(--borda);
+            border-left: 6px solid var(--cor); color: inherit; text-decoration: none; }
+  .cartao:hover, .cartao:focus-visible { border-color: var(--cor); outline: none; }
+  .cartao img, .sem-icone { width: 56px; height: 56px; border-radius: 12px; background: var(--cor); }
+  .texto { display: flex; flex-direction: column; min-width: 0; }
+  .nome { font-weight: 700; font-size: 1.1em; }
+  .meta, .prazo { color: var(--fraco); font-size: .9em; }
+  .prazo b { color: var(--texto); }
+  .abrir { grid-column: 1 / -1; justify-self: end; font-weight: 600; color: var(--cor); }
+  :root[data-theme="dark"] .abrir { color: var(--texto); }
+  footer { margin-top: 26px; color: var(--fraco); font-size: .85em; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Meus concursos</h1>
+  <button id="ajustes" class="icone-btn" aria-label="Largura da página e tamanho do texto" title="Largura e texto"
+          aria-expanded="false" aria-controls="painel">Aa</button>
+  <button id="tema" class="icone-btn" aria-label="Trocar tema" title="Trocar tema"></button>
+</header>
+
+<div id="painel" class="painel" hidden>
+  <div class="linha" role="group" aria-label="Largura da página">
+    <span class="rotulo">Largura da página</span>
+    <button data-largura="estreita">Estreita</button>
+    <button data-largura="normal">Normal</button>
+    <button data-largura="larga">Larga</button>
+    <button data-largura="toda">Tela toda</button>
+  </div>
+  <div class="linha" role="group" aria-label="Tamanho do texto">
+    <span class="rotulo">Tamanho do texto</span>
+    <button data-escala="0.9">Menor</button>
+    <button data-escala="1">Normal</button>
+    <button data-escala="1.15">Maior</button>
+    <button data-escala="1.3">Bem maior</button>
+  </div>
+  <div class="linha" role="group" aria-label="Tema">
+    <span class="rotulo">Tema</span>
+    <button data-tema="light">Claro</button>
+    <button data-tema="dark">Escuro</button>
+  </div>
+</div>
+
+<main>
+  <p class="sub">Escolha o concurso para abrir o app de estudo. O progresso de cada app fica salvo neste aparelho.</p>
+  {{CARTOES}}
+  <footer>Atualizado em {{GERADO}}. Cada app vem do repositório do próprio projeto.</footer>
+</main>
+
+<script>
+  (function () {
+    var r = document.documentElement;
+    var salvar = function (k, v) { try { localStorage.setItem('concursos:' + k, v); } catch (e) { /* sem armazenamento */ } };
+    var botaoTema = document.getElementById('tema');
+    var painel = document.getElementById('painel');
+    var ajustes = document.getElementById('ajustes');
+    function marcar() {
+      var escuro = r.dataset.theme === 'dark';
+      botaoTema.textContent = escuro ? '☀' : '☾';
+      botaoTema.setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
+      botaoTema.title = botaoTema.getAttribute('aria-label');
+      var escala = getComputedStyle(r).getPropertyValue('--escala').trim() || '1';
+      painel.querySelectorAll('button').forEach(function (b) {
+        var ativo = (b.dataset.largura && b.dataset.largura === r.dataset.largura)
+          || (b.dataset.escala && Number(b.dataset.escala) === Number(escala))
+          || (b.dataset.tema && b.dataset.tema === r.dataset.theme);
+        b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+      });
+    }
+    function tema(t) { r.dataset.theme = t; salvar('tema', t); marcar(); }
+    botaoTema.addEventListener('click', function () { tema(r.dataset.theme === 'dark' ? 'light' : 'dark'); });
+    ajustes.addEventListener('click', function () {
+      painel.hidden = !painel.hidden;
+      ajustes.setAttribute('aria-expanded', painel.hidden ? 'false' : 'true');
+    });
+    painel.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (!b) return;
+      if (b.dataset.largura) { r.dataset.largura = b.dataset.largura; salvar('largura', b.dataset.largura); }
+      if (b.dataset.escala) { r.style.setProperty('--escala', b.dataset.escala); salvar('escala', b.dataset.escala); }
+      if (b.dataset.tema) { tema(b.dataset.tema); return; }
+      marcar();
+    });
+    marcar();
+  })();
+</script>
+</body>
+</html>
