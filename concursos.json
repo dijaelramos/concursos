@@ -1,0 +1,24 @@
+[
+  {
+    "id": "cbmpe-2027",
+    "nome": "CBMPE — Soldado Bombeiro",
+    "app": "CBMPE Ouvir",
+    "repo": "dijaelramos/CBMPE-2027",
+    "endereco_antigo": "https://dijaelramos.github.io/CBMPE-2027/",
+    "banca": "Instituto AOCP",
+    "edital": "Edital 002/2026, código 201 (Soldado/QBMG)",
+    "prova": "2027-02-28",
+    "cor": "#14365c"
+  },
+  {
+    "id": "pmpe-2026",
+    "nome": "PMPE — Soldado PM",
+    "app": "PMPE Ouvir",
+    "repo": "dijaelramos/PM-2026",
+    "endereco_antigo": "https://dijaelramos.github.io/PM-2026/",
+    "banca": "Instituto AOCP",
+    "edital": "Soldado da PM-PE 2026",
+    "prova": "",
+    "cor": "#1d4d2b"
+  }
+]

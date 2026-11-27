@@ -1,0 +1,4 @@
+site/
+fontes/
+.cache-audio/
+__pycache__/
