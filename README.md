@@ -18,6 +18,9 @@ Uma página inicial com um cartão para cada concurso. Cada cartão abre o app d
 
 ## Acrescentar um concurso
 
+O checklist completo, com o que o app precisa ter para entrar no site, está em [AGENTS.md](AGENTS.md).
+
+
 1. Crie o projeto num repositório próprio, com a mesma estrutura dos atuais (`app/build.py`, `Material_do_Dia/`, `Banco_de_Provas/`…).
 2. Acrescente um item em `concursos.json` (`id`, `nome`, `app`, `repo`, `banca`, `edital`, `prova` no formato AAAA-MM-DD).
 3. Faça o push. O site ganha o cartão novo na próxima publicação.
