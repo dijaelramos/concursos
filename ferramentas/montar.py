@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -47,7 +48,11 @@ def baixar(c):
     destino = FONTES / c["id"]
     if destino.exists():
         apagar(destino)
-    rodar(["git", "clone", "--depth", "1", "--quiet", f"https://github.com/{c['repo']}.git", str(destino)])
+    # Repositório privado: o workflow passa o segredo LEITURA_REPOS (token só de leitura) na variável GH_TOKEN.
+    token = os.environ.get("GH_TOKEN", "")
+    url = f"https://x-access-token:{token}@github.com/{c['repo']}.git" if token else f"https://github.com/{c['repo']}.git"
+    print("$ git clone", c["repo"], flush=True)
+    subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(destino)], check=True)
     return destino
 
 

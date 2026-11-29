@@ -51,6 +51,15 @@ Faça na mesma tarefa em que o estudante disser que criou o concurso, junto com 
 - **Só no site único** (navegação entre concursos, aparência comum): faça no `montar.py` ou no `inicio.html`, sem tocar nos repositórios dos concursos.
 - **Melhoria do app em si:** faça no repositório de cada concurso. O projeto da **PMPE (`PM-2026`) só pode ser alterado com autorização do estudante.** Hoje os apps são cópias quase iguais; a etapa planejada é juntar o código num só, com a configuração de cada concurso num arquivo.
 
+## Repositórios privados
+
+Os repositórios dos concursos podem ser privados; o `concursos` precisa ser público (Pages grátis). Para isso:
+1. No GitHub, crie um token "fine-grained" (Settings → Developer settings → Personal access tokens) só com **Contents: Read-only** nos repositórios dos concursos.
+2. No repositório `concursos`, salve-o em Settings → Secrets and variables → Actions → New repository secret, com o nome **`LEITURA_REPOS`**.
+3. O `montar.py` usa o token automaticamente (variável `GH_TOKEN`); sem ele, só baixa repositórios públicos.
+
+Os endereços antigos (Pages de cada repositório) param de funcionar quando o repositório fica privado, e o site único é público: o que os apps mostram fica visível para quem tiver o link.
+
 ## Cuidados
 
 - Não copie para este repositório material comprado (cursos, PDFs pagos): o site é público.

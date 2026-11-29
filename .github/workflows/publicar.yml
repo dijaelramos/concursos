@@ -36,6 +36,9 @@ jobs:
           restore-keys: audio-
       - name: Montar o site
         run: python ferramentas/montar.py
+        env:
+          # vazio enquanto todos os repositórios forem públicos; veja AGENTS.md, "Repositórios privados"
+          GH_TOKEN: ${{ secrets.LEITURA_REPOS }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
