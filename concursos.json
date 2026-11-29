@@ -20,5 +20,27 @@
     "edital": "Edital de Abertura 001/2026, código 201 (Soldado/QPMG)",
     "prova": "2027-02-21",
     "cor": "#1d4d2b"
+  },
+  {
+    "id": "pcpe-2027",
+    "nome": "PCPE — Agente de Polícia",
+    "app": "PCPE Ouvir",
+    "repo": "dijaelramos/PCPE-2027",
+    "endereco_antigo": "",
+    "banca": "Cebraspe",
+    "edital": "Edital nº 1 – PCPE, de 02/10/2026",
+    "prova": "2027-03-07",
+    "cor": "#684c1c"
+  },
+  {
+    "id": "pppe-2027",
+    "nome": "PPPE — Policial Penal",
+    "app": "PPPE Ouvir",
+    "repo": "dijaelramos/PPPE-2027",
+    "endereco_antigo": "",
+    "banca": "Cebraspe",
+    "edital": "Edital nº 1 – SAD-SEAP/PE, de 03/11/2026",
+    "prova": "2027-03-21",
+    "cor": "#394051"
   }
 ]
