@@ -17,8 +17,9 @@
     "repo": "dijaelramos/PM-2026",
     "endereco_antigo": "https://dijaelramos.github.io/PM-2026/",
     "banca": "Instituto AOCP",
-    "edital": "Soldado da PM-PE 2026",
-    "prova": "",
-    "cor": "#1d4d2b"
+    "edital": "Edital de Abertura 001/2026, código 201 (Soldado/QPMG)",
+    "prova": "2027-02-21",
+    "cor": "#1d4d2b",
+    "prova_obs": "data provável (Anexo I do edital)"
   }
 ]

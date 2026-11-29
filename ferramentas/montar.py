@@ -110,6 +110,8 @@ def pagina_inicial(concursos):
             prazo = "data da prova a definir"
         elif d > 1:
             prazo = f"faltam <b>{d}</b> dias · {dt.date.fromisoformat(c['prova']):%d/%m/%Y}"
+            if c.get("prova_obs"):
+                prazo += f' <span title="{html.escape(c["prova_obs"])}">(provável)</span>' if "provável" in c["prova_obs"] else ""
         elif d >= 0:
             prazo = f"prova em {dt.date.fromisoformat(c['prova']):%d/%m/%Y}"
         else:
