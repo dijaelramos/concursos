@@ -11,6 +11,7 @@ Os repositórios dos projetos não são alterados: este script só lê o que est
 """
 import argparse
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -78,6 +79,16 @@ def gerar_app(c, fonte, rapido):
              '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>'
              '<rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>\n  ')
     pag.write_text(h.replace(alvo, botao + alvo, 1), encoding="utf-8")
+    # O service worker abre o app pela cópia guardada e só a troca quando VERSAO muda. Como os ajustes acima
+    # são feitos depois do build, a versão ganha um sufixo calculado sobre os arquivos já ajustados; assim o
+    # celular baixa a cópia nova (com o botão) na próxima abertura.
+    sw = saida / "sw.js"
+    s = sw.read_text(encoding="utf-8")
+    m = re.search(r"const VERSAO = '([^']*)';", s)
+    if not m:
+        raise SystemExit(f"{c['id']}: não achei VERSAO em sw.js; revise montar.py")
+    marca = hashlib.sha1(pag.read_bytes() + js.read_bytes()).hexdigest()[:6]
+    sw.write_text(s.replace(m.group(0), f"const VERSAO = '{m.group(1)}-c{marca}';", 1), encoding="utf-8")
 
 
 def dias_ate(data):
