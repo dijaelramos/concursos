@@ -37,3 +37,13 @@ O checklist completo, com o que o app precisa ter para entrar no site, está em 
 python ferramentas/montar.py --rapido   # gera os apps sem MP3 em site/
 python -m http.server -d site 8000      # abra http://localhost:8000
 ```
+
+
+## Acervo da PCPE e PPPE atualizado em 30/11/2026
+
+Foram acrescentados quatro cadernos oficiais com gabarito definitivo: PF 2018 e 2025, PCRO 2022 (Cebraspe) e SEAP/BA 2024 tipo 1 (FGV). As seleções são próprias de cada edital: **227 itens novos para PCPE** e **170 para PPPE**, sendo **254 questões distintas** entre os dois projetos. As 74 transcrições distribuídas nos apps são parte dessas seleções; os demais itens selecionados ficam nos PDFs originais.
+
+- [Catálogo e downloads da PCPE](https://github.com/dijaelramos/PCPE-2027/tree/main/Banco_de_Provas): 806 questões disponíveis para treino no app.
+- [Catálogo e downloads da PPPE](https://github.com/dijaelramos/PPPE-2027/tree/main/Banco_de_Provas): 785 questões disponíveis para treino no app.
+
+Os robôs destes dois concursos também podem selecionar questões oficiais A–E revisadas de acordo com o assunto do material do dia. As escolhas automáticas são preservadas por aula e não se repetem entre aulas. A liberação inicial é não jurídica; questões jurídicas antigas continuam identificadas como históricas no acervo de estudo. Os progressos dos quatro apps permanecem separados.
